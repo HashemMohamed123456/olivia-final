@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Filobatir & Olivia | Invitation Admin</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body class="admin-body">
+<header class="admin-header"><div><span class="brand-mark">F & O</span><span>Invitation Studio</span></div><span class="admin-label">ADMIN</span></header>
+<main class="admin-main">
+  <section id="login-panel" class="panel login-panel">
+    <p class="eyebrow">FILOBATIR & OLIVIA</p><h1>Welcome back</h1><p class="muted">Sign in to manage your invitations.</p>
+    <form id="login-form"><label>Admin password<input id="password" type="password" required autocomplete="current-password"></label><button class="primary-btn">Sign in</button><p class="error" id="login-error"></p></form>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="dashboard-heading"><div><p class="eyebrow">CELEBRATE LOVE</p><h1>Invitation dashboard</h1><p class="muted">Manage guests, photos and responses.</p></div><button id="logout" class="outline-btn">Log out</button></div>
+    <div class="stats" id="stats"></div>
+    <div class="admin-grid">
+      <section class="panel"><h2>1. Import guest list</h2><p class="muted">Upload an Excel file (.xlsx or .xls) with a column called <b>Guest Name</b> or <b>Name</b>. Each row creates a separate private invitation link.</p>
+        <form id="import-form"><input type="file" name="guestFile" accept=".xlsx,.xls" required><button class="primary-btn">Import guests & create links</button><p class="status" id="import-status"></p></form>
+        <a class="text-link" href="/guest-list-template.xlsx" download>Download Excel template</a>
+      </section>
+      <section class="panel"><h2>2. Add the couple photo</h2><p class="muted">Upload one photo of Filobatir and Olivia together. It appears at the top of every invitation. JPG, PNG or WebP, up to 8 MB.</p>
+        <img id="couple-preview" class="photo-preview" alt="Current couple photo" hidden>
+        <form class="photo-form" data-type="couple"><label>Photo of both together<input type="file" name="photo" accept="image/png,image/jpeg,image/webp" required></label><button class="outline-btn">Upload couple photo</button></form>
+        <p class="status" id="photo-status"></p>
+      </section>
+    </div>
+    <section class="panel guest-panel"><div class="section-title"><div><h2>3. Guest invitations</h2><p class="muted">Copy a link and send it privately to that guest.</p></div><button id="export" class="primary-btn">Export Excel</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Guest</th><th>RSVP</th><th>Personal invitation link</th><th></th></tr></thead><tbody id="guest-rows"></tbody></table></div>
+      <p id="guest-empty" class="muted">No guests yet. Upload your Excel guest list to get started.</p>
+    </section>
+    <p class="small-note">Event: Friday, 8 January 2027 · 7:00 PM · Life Eye Resort · Blush pink & ivory</p>
+  </section>
+</main>
+<script src="/admin.js"></script>
+</body></html>
